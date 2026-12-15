@@ -13,8 +13,8 @@ const ITEMS = [
   },
   {
     n: '03',
-    q: 'Will it work with the model and framework we already use?',
-    a: 'Yes. AgentZ accepts any model provider via BYOK. OpenAI, Anthropic, Google, or a self-hosted endpoint. Wrap an existing LangGraph or CrewAI agent, or build skills natively. The governance layer sits underneath either way.',
+    q: 'Will it work with the model we already use?',
+    a: 'Yes. AgentZ accepts any model provider via BYOK. OpenAI, Anthropic, Google, or any OpenAI-compatible or Anthropic-compatible endpoint you host. You build the agent and its skills inside AgentZ.',
   },
   {
     n: '04',
@@ -25,6 +25,11 @@ const ITEMS = [
     n: '05',
     q: 'What\'s on the free tier and what costs extra?',
     a: 'Free covers up to 3 members, unlimited skills, sandbox guardrails, and a small compute quota with 7-day audit retention. Prompt firewalling, RBAC and teams, longer retention, and dedicated compute require Pro or above.',
+  },
+  {
+    n: '06',
+    q: 'Which AI agents can AgentZ govern today?',
+    a: 'Seven: Claude Code, Claude Desktop, OpenAI Codex, ChatGPT Desktop, GitHub Copilot CLI and desktop, and Microsoft Copilot Studio from Power Apps. Each agent gets its own non-human identity, so you can name it, limit its models, trace it and revoke it. Identity and governance for agents running on Kubernetes is coming soon.',
   },
 ]
 
