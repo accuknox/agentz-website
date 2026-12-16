@@ -1,61 +1,7 @@
-import { Fragment, useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
-import { Icon } from './ui/Icon'
 import { NoiseBackground } from './ui/aceternity/NoiseBackground'
 import { PhotoGround } from './ui/PhotoGround'
 import { LazyVideo } from './ui/LazyVideo'
 import { PointerHighlight } from './ui/aceternity/PointerHighlight'
-import { PRODUCT_HUNT_URL } from './Nav'
-
-const CAPS = [
-  { icon: 'skills', label: 'Skills' },
-  { icon: 'workflows', label: 'Workflows' },
-  { icon: 'teams', label: 'Teams' },
-  { icon: 'guardrails', label: 'Guardrails' },
-]
-
-/** The four capabilities as a live signal chain: a pulse travels through,
- *  lighting each stage in turn (skills → workflows → teams → secured). */
-function HeroCapabilities() {
-  const reduce = useReducedMotion()
-  const [active, setActive] = useState(reduce ? -1 : 0)
-
-  useEffect(() => {
-    if (reduce) return
-    // cycle 0→3, then a beat of rest before the pulse restarts
-    const id = setInterval(() => setActive((a) => (a + 1) % (CAPS.length + 1)), 1100)
-    return () => clearInterval(id)
-  }, [reduce])
-
-  return (
-    <div className="cap-flow" role="list">
-      {CAPS.map((c, i) => (
-        <Fragment key={c.label}>
-          {i > 0 && (
-            <span className="cap-conn" aria-hidden="true">
-              <motion.span
-                className="cap-conn-fill"
-                initial={false}
-                animate={{ scaleX: active >= i && active < CAPS.length ? 1 : 0 }}
-                transition={{ duration: 0.45, ease: 'easeInOut' }}
-              />
-            </span>
-          )}
-          <motion.span
-            role="listitem"
-            className={`pill cap-pill${active === i ? ' is-live' : ''}`}
-            initial={false}
-            animate={{ y: active === i ? -4 : 0 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-          >
-            <Icon name={c.icon} />
-            {c.label}
-          </motion.span>
-        </Fragment>
-      ))}
-    </div>
-  )
-}
 
 export function Hero() {
   return (
@@ -81,32 +27,18 @@ export function Hero() {
           Build, run, and govern{' '}
           <PointerHighlight>production agents</PointerHighlight>. Secure by design.
         </p>
-        <div className="hero-actions">
-          <a className="btn btn-primary btn-lg" href="https://github.com/accuknox/agentZ" target="_blank" rel="noopener">
-            <Icon name="github" />
-            View Github
-          </a>
-          <a className="btn btn-line btn-lg" href="https://agentzharness.ai/" target="_blank" rel="noopener">
-            Try AgentZ
-          </a>
-          <a
-            className="ph-badge"
-            href={PRODUCT_HUNT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="AgentZ on Product Hunt. Upvote it."
-          >
-            <img
-              src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1216150&theme=light&t=1787120477230"
-              alt="AgentZ - Zero Trust Platform to Build, Run Govern AI Agents | Product Hunt"
-              width={250}
-              height={54}
-              loading="lazy"
-            />
-          </a>
-        </div>
-        <HeroCapabilities />
-        <div className="vw vw-hero hero-vid">
+      </div>
+    </section>
+  )
+}
+
+/** The workflow demo video. It sat in the hero and now sits in the value
+ *  section, right above the Agentic SecOps workflows it shows. */
+export function HeroVideo() {
+  return (
+    <div className="demo-vid" role="region" aria-label="AgentZ workflow demo">
+      <div className="wrap">
+        <div className="vw vw-hero">
           <LazyVideo
             src="./assets/video/hero-workflow-graph.mp4"
             poster="./assets/video/hero-workflow-graph.jpg"
@@ -115,6 +47,6 @@ export function Hero() {
           />
         </div>
       </div>
-    </section>
+    </div>
   )
 }

@@ -38,8 +38,8 @@ export default function App() {
 
       <main id="top">
         <Hero />
-        <Deck />
         <BotStory />
+        <Deck />
         <ValueProps />
         <PlatformArch />
         <ControlAccess />

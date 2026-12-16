@@ -1,3 +1,4 @@
+import { HeroVideo } from './Hero'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Icon } from './ui/Icon'
@@ -582,6 +583,7 @@ export function ValueProps() {
         </div>
       </div>
 
+      <HeroVideo />
       <UseCases />
     </section>
   )

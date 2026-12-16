@@ -206,15 +206,14 @@ function Stream({ chapter, playing }: { chapter: number; playing: boolean }) {
         <span className="lv-scope">sandbox, gateway, proxy</span>
       </div>
       <ol className="ev">
-        <AnimatePresence initial={false}>
-          {lines.map((l) => (
+        {/* plain list: no layout or exit animation, so two lines can never
+            sit on top of each other while one leaves and one arrives */}
+        {lines.map((l) => (
             <motion.li
               key={l.id}
-              layout="position"
               className={`ev-line is-${l.e[2]}`}
               initial={{ opacity: 0, backgroundColor: 'rgba(120,140,255,0.16)' }}
               animate={{ opacity: 1, backgroundColor: 'rgba(120,140,255,0)', transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } }}
-              exit={{ opacity: 0, transition: { duration: 0.15 } }}
             >
               <time>{l.t}</time>
               <b className="ev-level">{LEVEL[l.e[2]]}</b>
@@ -224,8 +223,7 @@ function Stream({ chapter, playing }: { chapter: number; playing: boolean }) {
                 <em>{l.e[3]}</em>
               </span>
             </motion.li>
-          ))}
-        </AnimatePresence>
+        ))}
       </ol>
       <div className="lv-foot">
         <span>{(lines.length ? lines[lines.length - 1].id + 1 : 0).toLocaleString('en-US')} events</span>
@@ -548,24 +546,27 @@ export function BotStory() {
         />
         {failed && <FlatBot />}
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={c.id}
-            className={`note${c.id === 'attack' ? ' is-alert' : ''}`}
-            aria-live="polite"
-            initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }}
-            exit={{ opacity: 0, transition: { duration: 0.2 } }}
-          >
-            <span className="note-n">
-              {String(chapter + 1).padStart(2, '0')} / {String(CHAPTERS.length).padStart(2, '0')}
-            </span>
-            <b className="note-h">{c.title}</b>
-            <p className="note-p">{c.caption}</p>
-          </motion.div>
-        </AnimatePresence>
         <Stream chapter={chapter} playing={playing} />
-        <Telemetry chapter={chapter} playing={playing} />
+        {/* one white card on the right, the mirror of the dark log on the left */}
+        <aside className="side" aria-label="Run status">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={c.id}
+              className={`note${c.id === 'attack' ? ' is-alert' : ''}`}
+              aria-live="polite"
+              initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }}
+              exit={{ opacity: 0, transition: { duration: 0.2 } }}
+            >
+              <span className="note-n">
+                {String(chapter + 1).padStart(2, '0')} / {String(CHAPTERS.length).padStart(2, '0')}
+              </span>
+              <b className="note-h">{c.title}</b>
+              <p className="note-p">{c.caption}</p>
+            </motion.div>
+          </AnimatePresence>
+          <Telemetry chapter={chapter} playing={playing} />
+        </aside>
 
         <div className="stage-lanes">
 
