@@ -10,7 +10,7 @@
 .bots.is-success,.bots.is-idle{--glow:47,75,214}
 
 .bots-head{display:flex;flex-direction:column;align-items:center;text-align:center}
-.bots-h{font-size:clamp(30px,4vw,52px);letter-spacing:-.035em;line-height:1.05;color:var(--ink);margin:0;max-width:24ch;text-wrap:balance}
+.bots-h{font-size:clamp(40px,6.4vw,96px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--ink);margin:0;text-wrap:balance}
 /* lightning on "AI Speed": the bolt draws down onto the icon, a burst and
    sparks fire at impact, and the section flashes once. All timing is in
    StrikeHeading (Web Animations); this only sets the resting state. */
@@ -37,7 +37,7 @@
 .bots-head{position:relative;z-index:1}
 
 /* the three enforcement layers, as logos under the heading */
-.guards{list-style:none;margin:18px 0 clamp(22px,3vh,30px);padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px}
+.guards{list-style:none;margin:26px 0 clamp(22px,3vh,30px);padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px}
 .guards li{display:flex;align-items:center;gap:10px;text-align:left}
 .guards img{width:26px;height:26px;object-fit:contain;flex:none}
 .guards span{display:flex;flex-direction:column;line-height:1.25}
@@ -46,15 +46,17 @@
 [data-theme="dark"] .guards img[src*="kubearmor"]{filter:invert(1) hue-rotate(180deg)}
 
 /* segmented control */
-.seg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--line)}
-.seg-tab{all:unset;box-sizing:border-box;position:relative;isolation:isolate;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+.seg{isolation:isolate;display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--line)}
+.seg-tab{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
   padding:10px 18px 11px 14px;border-radius:999px;color:var(--ink-soft);font-size:15px;white-space:nowrap;transition:color .25s ease}
 .seg-tab:hover{color:var(--ink)}
 .seg-tab:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .seg-tab.is-on{color:var(--ink)}
-.seg-ico{width:20px;height:20px;opacity:.55;transition:opacity .25s ease}
+.seg-ico{position:relative;z-index:1;width:20px;height:20px;opacity:.55;transition:opacity .25s ease}
 .seg-tab:hover .seg-ico,.seg-tab.is-on .seg-ico{opacity:1}
-.seg-pill{position:absolute;inset:0;z-index:-1;border-radius:999px;background:var(--white);overflow:hidden;
+.seg-label{position:relative;z-index:1}
+/* the pill sits under every label, so it never hides a tab while it slides */
+.seg-pill{position:absolute;inset:0;z-index:0;border-radius:999px;background:var(--white);overflow:hidden;
   box-shadow:0 1px 2px rgba(11,11,40,.08),0 6px 16px -8px rgba(11,11,40,.25)}
 [data-theme="dark"] .seg-pill{background:#23232f;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
 .seg-pill b{position:absolute;left:16px;right:16px;bottom:4px;height:2px;border-radius:2px;background:var(--h-ink);opacity:.8;
@@ -76,19 +78,22 @@
 .stage-flat{position:absolute;z-index:1;left:50%;top:50%;width:min(36%,280px);transform:translate(-50%,-50%)}
 .stage-lanes{position:absolute;inset:0;z-index:2;max-width:var(--maxw);margin:0 auto;padding:0 24px;pointer-events:none}
 
-/* chapter note: what just happened, top right of the stage above the counters */
-.note{position:absolute;z-index:3;right:clamp(16px,3vw,56px);top:3%;width:min(19vw,250px)}
-.note-n{display:block;font-family:var(--mono);font-size:11.5px;color:var(--ink-mute);font-variant-numeric:tabular-nums}
-.note-h{display:block;margin-top:8px;font-family:var(--display);font-size:clamp(20px,1.8vw,24px);letter-spacing:-.025em;line-height:1.1;color:var(--ink)}
-.note-p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink-soft);text-wrap:pretty}
+/* right column: one white card with black type, the mirror of the dark log.
+   It stays white in dark mode too, so the two panels always read as a pair. */
+.side{position:absolute;z-index:3;right:clamp(16px,3vw,56px);top:6%;bottom:8%;width:min(24vw,320px);display:flex;flex-direction:column;
+  padding:18px 22px;border-radius:14px;background:#fff;color:#000025;
+  box-shadow:0 0 0 1px rgba(0,0,37,.08),0 40px 80px -40px rgba(10,11,40,.35),0 12px 24px -16px rgba(10,11,40,.2)}
+.note{flex:none}
+.note-n{display:block;font-family:var(--mono);font-size:11.5px;color:#6b6f86;font-variant-numeric:tabular-nums}
+.note-h{display:block;margin-top:8px;font-family:var(--display);font-size:clamp(20px,1.8vw,24px);letter-spacing:-.025em;line-height:1.1;color:#000025}
+.note-p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#3d4060;text-wrap:pretty}
 .note.is-alert .note-h{color:#c80019}
-[data-theme="dark"] .note.is-alert .note-h{color:#ff6b80}
 
-/* log viewer: a real log tail, dark, dense and column-aligned, angled toward the bot */
+/* log viewer: a real log tail, dark, dense and column-aligned, flat */
 .lv{position:absolute;z-index:2;left:clamp(16px,3vw,56px);top:6%;bottom:8%;width:min(36vw,520px);display:flex;flex-direction:column;
   border-radius:14px;background:#0a0b14;color:#c9cde0;overflow:hidden;
   box-shadow:0 0 0 1px rgba(255,255,255,.06),0 1px 0 rgba(255,255,255,.06) inset,0 40px 80px -40px rgba(10,11,40,.7),0 12px 24px -16px rgba(10,11,40,.5);
-  transform:perspective(1400px) rotateY(12deg);transform-origin:left center;font-family:var(--mono);font-size:11.5px}
+  font-family:var(--mono);font-size:11.5px}
 .lv-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.07);color:#8a90a8;font-size:11px;white-space:nowrap}
 .lv-bar code{color:#e4e7f5}
 .lv-scope{margin-left:auto;overflow:hidden;text-overflow:ellipsis}
@@ -97,7 +102,8 @@
 @keyframes lv-pulse{to{box-shadow:0 0 0 6px rgba(125,146,255,0)}}
 .ev{flex:1;list-style:none;margin:0;padding:6px 0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%);mask-image:linear-gradient(to bottom,transparent,#000 22%)}
-.ev-line{display:grid;grid-template-columns:86px 44px 72px minmax(0,1fr);gap:10px;align-items:baseline;padding:2px 14px;line-height:1.6}
+.ev-line{display:grid;grid-template-columns:86px 44px 72px minmax(0,1fr);gap:10px;align-items:baseline;padding:2px 14px;line-height:1.6;flex:none}
+.ev-kind{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ev-line time{color:#5d6380;font-variant-numeric:tabular-nums}
 .ev-level{font-weight:400;font-size:10.5px;letter-spacing:.04em}
 .ev-kind{color:#a9b0cc}
@@ -112,16 +118,13 @@
 .lv-foot span:first-child{color:#a9b0cc;font-variant-numeric:tabular-nums}
 
 /* telemetry: big numbers, hairlines, no boxes */
-.tm{position:absolute;z-index:2;right:clamp(16px,3vw,56px);top:33%;width:min(18vw,240px);margin:0;display:flex;flex-direction:column}
-.tm>div{padding:14px 0;border-top:1px solid var(--line)}
-.tm>div:last-child{border-bottom:1px solid var(--line)}
-.tm dt{font-size:13px;color:var(--ink-soft)}
-.tm dd{margin:4px 0 0;font-family:var(--display);font-size:clamp(28px,2.6vw,38px);letter-spacing:-.03em;line-height:1;color:var(--ink);
+.tm{margin:auto 0 0;display:flex;flex-direction:column}
+.tm>div{padding:10px 0;border-top:1px solid rgba(0,0,37,.1)}
+.tm dt{font-size:13px;color:#3d4060}
+.tm dd{margin:4px 0 0;font-family:var(--display);font-size:clamp(26px,2.3vw,34px);letter-spacing:-.03em;line-height:1;color:#000025;
   font-variant-numeric:tabular-nums;transition:color .4s ease}
 .tm .is-hot dd{color:#c80019}
-.tm .is-zero dd{color:var(--blue)}
-[data-theme="dark"] .tm .is-hot dd{color:#ff6b80}
-[data-theme="dark"] .tm .is-zero dd{color:var(--blue-bright)}
+.tm .is-zero dd{color:#2f4bd6}
 
 /* chapter effects around the bot */
 .stage-fx{position:absolute;inset:0}
@@ -153,21 +156,22 @@
   .lv{width:min(38vw,380px);transform:none}
   .ev-line{grid-template-columns:40px 64px minmax(0,1fr)}
   .ev-line time{display:none}
-  .tm{width:min(20vw,190px)}
+  .side{width:min(26vw,240px);padding:18px}
 }
 
 /* phones: telemetry in a row above, stream below the bot */
 @media (max-width:760px){
   .guards{gap:10px 20px}
   .guards small{display:none}
-  .note{left:16px;right:16px;top:62px;width:auto;text-align:center}
+  .side{left:12px;right:12px;top:0;bottom:auto;width:auto;padding:14px 16px}
+  .note{min-height:0;text-align:center}
   .note-h{font-size:18px;margin-top:4px}
   .note-p{font-size:13px;margin-top:4px}
   .seg-tab{padding:10px 12px}
   .seg-tab:not(.is-on) .seg-label{display:none}
   .stage{height:680px}
-  .tm{left:16px;right:16px;top:0;width:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .tm>div,.tm>div:last-child{padding:8px 0;border-bottom:0}
+  .tm{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .tm>div{padding:8px 0 0}
   .tm dt{font-size:11px;line-height:1.2}
   .tm dd{font-size:18px}
   .lv{left:12px;right:12px;top:auto;bottom:0;width:auto;height:34%;font-size:10.5px}
